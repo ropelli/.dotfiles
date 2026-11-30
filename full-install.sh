@@ -34,11 +34,11 @@ install_homebrew() {
 }
 
 install_fzf() {
-    brew install fzf
+    brew install fzf -y
 }
 
 install_ripgrep() {
-    brew install ripgrep
+    brew install ripgrep -y
 }
 
 install_tpm() {
@@ -104,7 +104,7 @@ install_git() {
     wget https://github.com/nektos/act/releases/download/v0.2.84/act_Linux_x86_64.tar.gz -O /tmp/act.tar.gz
     tar -C ~/.local/bin -xzf /tmp/act.tar.gz
     act --version
-    brew install gh
+    brew install gh -y
 }
 
 install_subversion() {
@@ -170,35 +170,30 @@ install_docker() {
     # Add user to docker group
     sudo groupadd docker -f
     sudo usermod -aG docker "$USER"
-    newgrp docker
+    mkdir -p "$HOME"/.docker
     sudo chown "$USER":"$USER" "$HOME"/.docker -R
     sudo chmod g+rwx "$HOME/.docker" -R
-    docker run --rm hello-world
+    bash -c "docker run --rm hello-world"
 }
 
 install_nodejs() {
-    brew install node@24
-    export PATH="/home/linuxbrew/.linuxbrew/opt/node@22/bin:$PATH"
+    brew install node@24 -y
     node -v
     npm -v
 }
 
 install_yazi() {
-    if [ "$PKG_MNGR" = pacman ]; then
-        dnf_or_apt install imagemagick -y
-    else
-        dnf_or_apt install ImageMagick -y
-    fi
+    dnf_or_apt install imagemagick -y || dnf_or_apt install ImageMagick -y
     brew install yazi
 }
 
 install_ai() {
-    brew install anomalyco/tap/opencode
+    brew install anomalyco/tap/opencode-v2 -y
 }
 
 install_wsl_tools() {
     if ! [ -z $WSL_DISTRO_NAME ]; then
-        sudo apt install wslu -y
+        sudo apt install wslu -y || true
     fi
 }
 
@@ -222,14 +217,16 @@ install_rust() {
 install_nvim() {
     cargo install --locked tree-sitter-cli
     rm -fr "$HOME/.local/share/nvim"
-    cd "$HOME"
+    pushd "$HOME"
     wget https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.tar.gz
     mkdir -p "$HOME/nvim"
-    cd "$HOME/nvim"
+    popd
+    pushd "$HOME/nvim"
     tar -xzf "$HOME/nvim-linux-x86_64.tar.gz"
     rm -f "$HOME/nvim-linux-x86_64.tar.gz"
     sudo rm -f "/usr/local/bin/nvim"
     sudo ln -s "$HOME/nvim/nvim-linux-x86_64/bin/nvim" "/usr/local/bin/nvim"
+    popd
 }
 
 install_basics() {
