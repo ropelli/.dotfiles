@@ -10,9 +10,9 @@ jobs:
     strategy:
       matrix:
         os:
-        - image: ubuntu:24.04
+        - image: ubuntu:26.04
           name: ubuntu
-        - image: fedora:42
+        - image: fedora:45
           name: fedora
         - image: cachyos/cachyos:latest
           name: cachyos
