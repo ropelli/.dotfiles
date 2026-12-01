@@ -34,7 +34,7 @@ install_fedora() {
 }
 
 install_cachyos() {
-    sudo pacman -S wget
+    sudo pacman -S wget --noconfirm
 
     useradd --create-home --shell /bin/bash testuser
     usermod -aG wheel testuser
