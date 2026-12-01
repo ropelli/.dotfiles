@@ -19,7 +19,7 @@ install_ubuntu() {
 }
 
 install_fedora() {
-    dnf install sudo wget curl -y
+    dnf install sudo wget curl su -y
 
     adduser testuser
     usermod -aG wheel testuser
