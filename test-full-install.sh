@@ -5,7 +5,7 @@ install_ubuntu() {
     apt-get update && apt-get install sudo wget curl -y
 
     useradd --create-home --shell /bin/bash testuser
-    usermod -aG wheel testuser
+    usermod -aG sudo username
     echo 'testuser ALL=(ALL) NOPASSWD: ALL' >> /etc/sudoers
  
     cp -a . /home/testuser/.dotfiles
