@@ -34,7 +34,7 @@ jobs:
         if: matrix.os.name == 'cachyos'
         run: |
           pacman -Syu --noconfirm git
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: workaround github actions nonsense
         run: |
           chown -R $(id -un):$(id -gn) .
