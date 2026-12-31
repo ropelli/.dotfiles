@@ -128,7 +128,7 @@ fi
 export EDITOR='nvim'
 export VISUAL='nvim'
 export SUDO_EDITOR=$(which nvim)
-export BROWSER=wslview
+export BROWSER=xdg-open
 
 export SCREENDIR=$HOME/.screen
 if [ -f "$HOME/.cargo/env" ]; then
