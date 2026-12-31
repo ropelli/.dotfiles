@@ -1,4 +1,5 @@
 gui:
+  separateStagedAndUnstagedFiles: false
   theme:
     activeBorderColor:
       - "#00bb00"
